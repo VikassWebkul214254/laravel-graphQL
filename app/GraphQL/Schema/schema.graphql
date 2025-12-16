@@ -1,0 +1,21 @@
+type Query {
+  products: [Product] @field(resolver: "App\\GraphQL\\Queries\\ProductQuery")
+}
+
+type Product {
+  id: ID!
+  name: String
+  sku: String
+  price: Float
+}
+
+type Mutation {
+  addReview(
+    product_id: ID!
+    rating: Int!
+    comment: String!
+    customer_id: ID!
+    status: String
+  ): Boolean
+  @field(resolver: "App\\GraphQL\\Mutations\\AddReview")
+}
