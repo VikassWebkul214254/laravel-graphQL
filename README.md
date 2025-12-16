@@ -182,6 +182,16 @@ type Query {
 - `php artisan lighthouse:validate-schema` — validate your schema (if available)
 - `php artisan vendor:publish --provider="Nuwave\Lighthouse\LighthouseServiceProvider"` — publish config
 
+## Move Config File
+If your `lighthouse.php` is under `app/GraphQL/config/`, move it to Laravel's `config/` directory:
+
+```bash
+# from project root
+bash app/GraphQL/move_lighthouse_config.sh
+```
+
+This script moves `app/GraphQL/config/lighthouse.php` to `config/lighthouse.php` and clears caches.
+
 ## Troubleshooting
 - **404/405 at /graphql**: Check `config/lighthouse.php` route settings and web server config.
 - **Unauthorized**: Ensure you send `Authorization: Bearer <token>` for protected operations.
